@@ -1,0 +1,140 @@
+* {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Open Sans", "Helvetica Neue", sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+h1 {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.library-wrapper {
+  max-width: 1200px;
+  margin: 50px auto;
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  align-items: start;
+}
+
+.library-wrapper .bookshelf {
+  display: grid;
+  grid-template-columns: repeat(3, 275px);
+  gap: 25px;
+}
+
+.bookshelf .book-card {
+  background-color: white;
+  height: 185px;
+  border-left: 10px solid #f0b429;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+.book-card .title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.book-card .author,
+.book-card .pages {
+  font-size: 1.1rem;
+  margin-bottom: 7px;
+}
+
+.book-card .remove-button {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background-color: #ffffff;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.book-card .remove-button:hover {
+  opacity: 0.7;
+}
+
+.book-card .toggle-button {
+  background-color: #f0b429;
+  font-size: 1.1rem;
+  padding: 7px 25px;
+  margin-top: 7px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.book-card .toggle-button:hover {
+  opacity: 0.8;
+}
+
+.library-wrapper .add-book-form {
+  background-color: #f0b429;
+  padding: 20px;
+  border-radius: 10px;
+  position: sticky;
+  top: 50px;
+}
+
+.add-book-form label {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.add-book-form input[type="text"],
+.add-book-form input[type="number"] {
+  display: block;
+  width: 100%;
+  margin: 15px 0px;
+  font-size: 1rem;
+  padding: 7px 10px;
+  border: none;
+}
+
+.add-book-form input:focus {
+  outline: none;
+}
+
+.add-book-form input[type="radio"] {
+  accent-color: #1b1b1b;
+  cursor: pointer;
+}
+
+.add-book-form label[for="read-state"] {
+  margin-right: 120px;
+  cursor: pointer;
+}
+
+.add-book-form label[for="unread-state"] {
+  cursor: pointer;
+}
+
+.add-book-form .add-book-button {
+  width: 100%;
+  margin-top: 15px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  padding: 12px;
+  border: none;
+  border-radius: 30px;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+.add-book-form .add-book-button:hover {
+  background-color: #e0e0e0;
+}
+
+.add-book-form .add-book-button:active {
+  transform: translateY(2px);
+}
