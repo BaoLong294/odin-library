@@ -1,3 +1,5 @@
+const bookshelf = document.querySelector(".bookshelf");
+
 const myLibrary = [];
 
 function Book(id, title, author, pages, isRead) {
@@ -15,9 +17,50 @@ function addBookToLibrary(newBook) {
     bookID,
     newBook.title,
     newBook.author,
-    newBook.page,
+    newBook.pages,
     newBook.isRead
   );
 
   myLibrary.push(book);
 }
+
+function renderBookshelf() {
+  bookshelf.innerHTML = "";
+
+  myLibrary.forEach((book) => {
+    const bookCard = document.createElement("div");
+    bookCard.classList.add("book-card");
+
+    bookCard.innerHTML = `
+      <div class="title">${book.title}</div>
+      <div class="author">${book.author}</div>
+      <div class="pages">${book.pages}</div>
+      
+      <div class=book-state>
+        <input id="read-state-${book.id}" type="radio" name="book-state-${
+      book.id
+    }" value="true" ${book.isRead ? "checked" : ""}>
+        <label for="read-state-${book.id}">Read</label>
+        
+        <input id="unread-state-${book.id}" type="radio" name="book-state-${
+      book.id
+    }" value="false" ${book.isRead ? "" : "checked"}>
+        <label for="unread-state-${book.id}">Unread</label>
+      </div>
+    `;
+
+    bookshelf.appendChild(bookCard);
+  });
+}
+
+// TESTING
+const example = {
+  title: "Harry Potter",
+  author: "J.K.Rolling",
+  pages: 200,
+  isRead: true,
+};
+
+addBookToLibrary(example);
+
+renderBookshelf();
