@@ -62,5 +62,30 @@ const example = {
 };
 
 addBookToLibrary(example);
-
+addBookToLibrary(example);
 renderBookshelf();
+
+const addBook = document.querySelector(".add-book-form");
+
+addBook.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const bookTitle = document.getElementById("title").value;
+  const bookAuthor = document.getElementById("author").value;
+  const bookPages = document.getElementById("pages").value;
+  const bookIsRead = document.querySelector(
+    'input[name="new-book-state"]:checked'
+  ).value;
+
+  const book = {
+    title: bookTitle,
+    author: bookAuthor,
+    pages: Number(bookPages),
+    isRead: bookIsRead === "true",
+  };
+
+  addBookToLibrary(book);
+  renderBookshelf();
+
+  addBook.reset();
+});
