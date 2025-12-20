@@ -10,6 +10,10 @@ function Book(id, title, author, pages, isRead) {
   this.isRead = isRead;
 }
 
+Book.prototype.toggleRead = function () {
+  this.isRead = !this.isRead;
+};
+
 function addBookToLibrary(newBook) {
   const bookID = crypto.randomUUID();
 
@@ -34,24 +38,28 @@ function renderBookshelf() {
     bookCard.innerHTML = `
       <div class="title">${book.title}</div>
       <div class="author">${book.author}</div>
-      <div class="pages">${book.pages}</div>
-      
-      <div class=book-state>
-        <input id="read-state-${book.id}" type="radio" name="book-state-${
-      book.id
-    }" value="true" ${book.isRead ? "checked" : ""}>
-        <label for="read-state-${book.id}">Read</label>
-        
-        <input id="unread-state-${book.id}" type="radio" name="book-state-${
-      book.id
-    }" value="false" ${book.isRead ? "" : "checked"}>
-        <label for="unread-state-${book.id}">Unread</label>
-      </div>
-      
-      <button class="remove-button" data-id="${book.id}">X</button>
+      <div class="pages">${book.pages} pages</div>
+      <button class="toggle-button" data-id="${book.id}">${
+      book.isRead ? "Read" : "Unread"
+    }</button>
+      <button class="remove-button" data-id="${book.id}">&times;</button>
     `;
 
     bookshelf.appendChild(bookCard);
+  });
+
+  const toggleButtons = document.querySelectorAll(".toggle-button");
+
+  toggleButtons.forEach((button) => {
+    button.addEventListener("click", (e) => {
+      const bookID = e.currentTarget.dataset.id;
+      const bookToggle = myLibrary.find((book) => book.id === bookID);
+
+      if (!bookToggle) return;
+
+      bookToggle.toggleRead();
+      renderBookshelf();
+    });
   });
 
   const removeButtons = document.querySelectorAll(".remove-button");
