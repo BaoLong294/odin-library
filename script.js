@@ -47,24 +47,29 @@ function renderBookshelf() {
     }" value="false" ${book.isRead ? "" : "checked"}>
         <label for="unread-state-${book.id}">Unread</label>
       </div>
+      
+      <button class="remove-button" data-id="${book.id}">X</button>
     `;
 
     bookshelf.appendChild(bookCard);
   });
+
+  const removeButtons = document.querySelectorAll(".remove-button");
+
+  removeButtons.forEach((button) => {
+    button.addEventListener("click", (e) => {
+      const bookID = e.currentTarget.dataset.id;
+      const bookIndex = myLibrary.findIndex((book) => book.id === bookID);
+
+      if (bookIndex !== -1) {
+        myLibrary.splice(bookIndex, 1);
+        renderBookshelf();
+      }
+    });
+  });
 }
 
-// TESTING
-const example = {
-  title: "Harry Potter",
-  author: "J.K.Rolling",
-  pages: 200,
-  isRead: true,
-};
-
-addBookToLibrary(example);
-addBookToLibrary(example);
-renderBookshelf();
-
+// ADD BOOK BUTTON
 const addBook = document.querySelector(".add-book-form");
 
 addBook.addEventListener("submit", (e) => {
