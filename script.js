@@ -1,81 +1,82 @@
 const bookshelf = document.querySelector(".bookshelf");
 
-const myLibrary = [];
+class Book {
+  constructor(id, title, author, pages, isRead) {
+    this.id = id;
+    this.title = title;
+    this.author = author;
+    this.pages = pages;
+    this.isRead = isRead;
+  }
 
-function Book(id, title, author, pages, isRead) {
-  this.id = id;
-  this.title = title;
-  this.author = author;
-  this.pages = pages;
-  this.isRead = isRead;
+  toggleRead() {
+    this.isRead = !this.isRead;
+  }
 }
 
-Book.prototype.toggleRead = function () {
-  this.isRead = !this.isRead;
-};
+class Library {
+  static myLibrary = [];
 
-function addBookToLibrary(newBook) {
-  const bookID = crypto.randomUUID();
+  static addBookToLibrary(newBook) {
+    const bookID = crypto.randomUUID();
 
-  const book = new Book(
-    bookID,
-    newBook.title,
-    newBook.author,
-    newBook.pages,
-    newBook.isRead
-  );
+    const book = new Book(
+      bookID,
+      newBook.title,
+      newBook.author,
+      newBook.pages,
+      newBook.isRead
+    );
 
-  myLibrary.push(book);
+    this.myLibrary.push(book);
+  }
 }
 
-function renderBookshelf() {
-  bookshelf.innerHTML = "";
+class UI {
+  static renderBookshelf() {
+    bookshelf.innerHTML = "";
 
-  myLibrary.forEach((book) => {
-    const bookCard = document.createElement("div");
-    bookCard.classList.add("book-card");
+    Library.myLibrary.forEach((book) => {
+      const bookCard = document.createElement("div");
+      bookCard.classList.add("book-card");
 
-    bookCard.innerHTML = `
+      bookCard.innerHTML = `
       <div class="title">${book.title}</div>
       <div class="author">${book.author}</div>
       <div class="pages">${book.pages} pages</div>
       <button class="toggle-button" data-id="${book.id}">${
-      book.isRead ? "Read" : "Unread"
-    }</button>
+        book.isRead ? "Read" : "Unread"
+      }</button>
       <button class="remove-button" data-id="${book.id}">&times;</button>
     `;
 
-    bookshelf.appendChild(bookCard);
-  });
-
-  const toggleButtons = document.querySelectorAll(".toggle-button");
-
-  toggleButtons.forEach((button) => {
-    button.addEventListener("click", (e) => {
-      const bookID = e.currentTarget.dataset.id;
-      const bookToggle = myLibrary.find((book) => book.id === bookID);
-
-      if (!bookToggle) return;
-
-      bookToggle.toggleRead();
-      renderBookshelf();
+      bookshelf.appendChild(bookCard);
     });
-  });
-
-  const removeButtons = document.querySelectorAll(".remove-button");
-
-  removeButtons.forEach((button) => {
-    button.addEventListener("click", (e) => {
-      const bookID = e.currentTarget.dataset.id;
-      const bookIndex = myLibrary.findIndex((book) => book.id === bookID);
-
-      if (bookIndex !== -1) {
-        myLibrary.splice(bookIndex, 1);
-        renderBookshelf();
-      }
-    });
-  });
+  }
 }
+
+// TOGGLE AND REMOVE BUTTON
+bookshelf.addEventListener("click", (e) => {
+  const bookID = e.target.dataset.id;
+
+  if (!bookID) return;
+
+  if (e.target.classList.contains("toggle-button")) {
+    const book = Library.myLibrary.find((b) => b.id === bookID);
+    if (book) {
+      book.toggleRead();
+      UI.renderBookshelf();
+    }
+  }
+
+  if (e.target.classList.contains("remove-button")) {
+    const bookIndex = Library.myLibrary.findIndex((b) => b.id === bookID);
+    if (bookIndex !== -1) {
+      Library.myLibrary.splice(bookIndex, 1);
+      UI.renderBookshelf();
+    }
+  }
+});
 
 // ADD BOOK BUTTON
 const addBook = document.querySelector(".add-book-form");
@@ -97,8 +98,8 @@ addBook.addEventListener("submit", (e) => {
     isRead: bookIsRead === "true",
   };
 
-  addBookToLibrary(book);
-  renderBookshelf();
+  Library.addBookToLibrary(book);
+  UI.renderBookshelf();
 
   addBook.reset();
 });
